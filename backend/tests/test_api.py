@@ -220,12 +220,13 @@ def test_patient_upload_view_all_includes_older_items(priya, ids, make_client):
     meena.post("/api/me/sugar", data={"value": "140"})
     meena.post("/api/me/documents", data={"kind": "prescription"},
                files={"file": ("rx.pdf", b"%PDF-1.4 fake", "application/pdf")})
-    # backdate both to 90 days ago - outside the default 60-day window
+    # The 60-day window uses the demo date, but document uploads use the system clock.
+    today = os.environ["DEMO_TODAY"]
     db = sqlite3.connect(os.environ["UC2_DB_PATH"])
-    db.execute("UPDATE clinical_events SET effective_date = date(effective_date, '-90 days') "
-               "WHERE patient_id = ? AND source = 'patient_upload' AND value = 140", (pid,))
-    db.execute("UPDATE patient_documents SET uploaded_at = datetime(uploaded_at, '-90 days') "
-               "WHERE patient_id = ? AND document_type = 'prescription'", (pid,))
+    db.execute("UPDATE clinical_events SET effective_date = date(?, '-90 days') "
+               "WHERE patient_id = ? AND source = 'patient_upload' AND value = 140", (today, pid))
+    db.execute("UPDATE patient_documents SET uploaded_at = datetime(?, '-90 days') "
+               "WHERE patient_id = ? AND document_type = 'prescription'", (today, pid))
     db.commit()
     db.close()
 
