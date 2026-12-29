@@ -55,8 +55,8 @@ Use the [hosted demo](https://uc2-consultation-readiness.onrender.com/) or a fre
 Clone the repository and enter the project directory.
 
 ```sh
-git clone https://github.com/shadazeem4/Health-a-thon-Project.git
-cd Health-a-thon-Project
+git clone https://github.com/shadazeem4/Glyco-brief.git
+cd Glyco-brief
 ```
 
 ### Docker
