@@ -1,0 +1,19 @@
+backend/.venv/
+backend/uc2.db
+backend/uploads/
+__pycache__/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+backend/storage/
+backend/uc2.db-*
+
+# database backups made before migrations - real patient data, never commit
+backend/uc2.before-*.db
+backend/*.db
+backend/*.db-*
+
+# local secrets (API keys) - never commit
+.env
+backend/.env
